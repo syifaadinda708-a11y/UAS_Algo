@@ -24,8 +24,17 @@ jobs:
       - name: Install buildozer
         run: pip install --upgrade pip "cython<3" buildozer virtualenv
 
-      - name: Build APK
-        run: yes | buildozer -v android debug
+      - name: Build percobaan 1 (download SDK, boleh gagal)
+        run: buildozer -v android debug || true
+
+      - name: Pasang build-tools stabil
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses || true
+          $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;33.0.2"
+
+      - name: Build percobaan 2 (yang sebenarnya)
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
